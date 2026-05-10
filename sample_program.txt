@@ -1,0 +1,10 @@
+/// GlowByte sample
+SPARK {
+  x = 10;
+  y = x + 5;
+  PROBE (x > 5) {
+    ECHO(y);
+  }
+  STILL;
+}
+QUENCH

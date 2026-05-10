@@ -1,0 +1,39 @@
+/// Segment 1 — lexical bad symbol
+SPARK {
+  z = 3 @ 4;
+}
+QUENCH
+---SPLIT---
+/// Segment 2 — missing semicolon after assignment
+SPARK {
+  a = 7
+  b = 2;
+}
+QUENCH
+---SPLIT---
+/// Segment 3 — missing closing brace before QUENCH
+SPARK {
+  m = 1;
+QUENCH
+---SPLIT---
+/// Segment 4 — PROBE without parentheses around condition
+SPARK {
+  PROBE x > 2 {
+    ECHO(x);
+  }
+}
+QUENCH
+---SPLIT---
+/// Segment 5 — wrong wrapper keyword (unknown / invalid program start)
+GLOW {
+  x = 1;
+}
+QUENCH
+---SPLIT---
+/// Segment 6 — invalid condition (no relational operator)
+SPARK {
+  PROBE (x) {
+    ECHO(x);
+  }
+}
+QUENCH
